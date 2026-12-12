@@ -2,7 +2,7 @@
 
 The competitor columns describe each library as it was when this page was last reviewed; check their own changelogs before relying on a ❌.
 
-| Feature | KSafe | EncryptedSharedPrefs | KVault | Multiplatform Settings | SQLCipher |
+| Feature | KSafe | EncryptedSharedPrefs (deprecated) | KVault | Multiplatform Settings | SQLCipher |
 |---------|-------|---------------------|--------|------------------------|-----------|
 | **KMP Support** | ✅ Android, iOS, macOS, JVM Desktop, WASM, JS | ❌ Android only | ✅ Android, iOS | ✅ Multi-platform | ⚠️ Limited |
 | **Hardware-backed Keys** | ✅ Android Keystore, Apple Keychain / Secure Enclave (Desktop and web: see below) | ✅ Keystore | ✅ Keystore/Keychain | ❌ No encryption | ❌ Software |
@@ -42,7 +42,7 @@ The competitor columns describe each library as it was when this page was last r
 **When to consider alternatives:**
 
 - You need complex queries → Consider SQLCipher or Room with encryption
-- Android-only app with simple needs → EncryptedSharedPreferences works
+- Android-only app with simple needs → EncryptedSharedPreferences is not a good choice for new code: Google deprecated all `androidx.security:security-crypto` APIs in favour of platform APIs and direct Android Keystore use. Jetpack DataStore with your own Android Keystore encryption covers this case, and KSafe works in an Android-only app as well
 - No encryption needed → Multiplatform Settings is lighter
 - Plain preferences on Android, iOS/macOS or Desktop with no encryption → Jetpack DataStore, Google's key-value file store, is lighter on its own. KSafe uses DataStore as its file layer on those platforms and adds encryption, property delegates, Compose state and the biometric gate on top; if you need none of those, you do not need KSafe.
 - Simple KMP encryption needs → KVault is a good alternative; it decrypts on every read through the platform key service, so reads cost more than KSafe's (see [BENCHMARKS.md](BENCHMARKS.md))
